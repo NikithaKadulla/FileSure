@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FileSure | Number Checker</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .checker-section {
+            min-height: 75vh;
+            padding: 65px 20px;
+            background: #f5f8fe;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .checker-box {
+            width: 100%;
+            max-width: 650px;
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 35px rgba(31,67,130,0.09);
+        }
+
+        .checker-box h1 {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .checker-box .description {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .tabs button {
+            flex: 1;
+            padding: 13px;
+            border: 1px solid #dbe3f0;
+            background: #f5f8fe;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .tabs button.active {
+            background: #2459d3;
+            color: white;
+            border-color: #2459d3;
+        }
+
+        .checker-box label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .checker-box input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            margin-bottom: 20px;
+        }
+
+        .checker-box input:focus {
+            border-color: #2459d3;
+        }
+
+        .check-button {
+            width: 100%;
+            padding: 15px;
+            background: #2459d3;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .check-button:hover {
+            background: #1743aa;
+        }
+
+        #result {
+            margin-top: 22px;
+            padding: 18px;
+            border-radius: 8px;
+            display: none;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .valid {
+            background: #e9f9f0;
+            color: #147a43;
+            border: 1px solid #b5e8ca;
+        }
+
+        .invalid {
+            background: #fff0f0;
+            color: #bd3030;
+            border: 1px solid #f1c2c2;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #2459d3;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media(max-width: 500px) {
+            .checker-box {
+                padding: 25px 18px;
+            }
+
+            .checker-box h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container navbar">
+        <div class="brand">
+            <div class="logo">FS</div>
+            <span>FileSure</span>
+        </div>
+       <nav>
+    <a href="index.html">Home</a>
+    <a href="checker.html" class="active">Checker</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+</nav>
+        <a href="index.html" class="nav-button">Home</a>
+    </div>
+</header>
+
+<main>
+    <section class="checker-section">
+        <div class="checker-box">
+
+            <h1>Number Format Checker</h1>
+
+            <p class="description">
+                Check the basic format of your CIN or LLPIN number.
+            </p>
+
+            <div class="tabs">
+                <button id="cinTab" class="active" onclick="selectType('CIN')">
+                    CIN Check
+                </button>
+
+                <button id="llpinTab" onclick="selectType('LLPIN')">
+                    LLPIN Check
+                </button>
+            </div>
+
+            <label id="numberLabel">Enter CIN Number</label>
+
+            <input
+                type="text"
+                id="numberInput"
+                placeholder="Enter your CIN number"
+                maxlength="21"
+            >
+
+            <button class="check-button" onclick="checkNumber()">
+                Check Format
+            </button>
+
+            <div id="result"></div>
+
+            <a href="index.html" class="back-home">
+                ← Back to Home
+            </a>
+
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container footer-content">
+        <div class="brand">
+            <div class="logo">FS</div>
+            <span>FileSure</span>
+        </div>
+
+        <p>© 2026 FileSure. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    let selectedType = "CIN";
+
+    function selectType(type) {
+        selectedType = type;
+
+        document.getElementById("cinTab").classList.toggle("active", type === "CIN");
+        document.getElementById("llpinTab").classList.toggle("active", type === "LLPIN");
+
+        document.getElementById("numberLabel").textContent =
+            "Enter " + type + " Number";
+
+        document.getElementById("numberInput").placeholder =
+            type === "CIN" ? "Enter your CIN number" : "Enter your LLPIN number";
+
+        document.getElementById("numberInput").maxLength =
+            type === "CIN" ? 21 : 8;
+
+        document.getElementById("numberInput").value = "";
+        document.getElementById("result").style.display = "none";
+    }
+
+    function checkNumber() {
+        const number = document.getElementById("numberInput").value
+            .toUpperCase().trim();
+
+        const result = document.getElementById("result");
+
+        let valid = false;
+
+        if (selectedType === "CIN") {
+            valid = /^[LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6}$/.test(number);
+        } else {
+            valid = /^[A-Z]{3}-?\d{4}$/.test(number);
+        }
+
+        result.style.display = "block";
+
+        if (number === "") {
+            result.className = "invalid";
+            result.innerHTML = "<strong>Please enter a number.</strong>";
+        } else if (valid) {
+            result.className = "valid";
+            result.innerHTML =
+                "<strong>✓ Valid Format!</strong><br>" +
+                selectedType + " format is correct.<br>" +
+                "This does not confirm actual registration details.";
+        } else {
+            result.className = "invalid";
+            result.innerHTML =
+                "<strong>✗ Invalid Format!</strong><br>" +
+                "Please check your " + selectedType + " number and try again.";
+        }
+    }
+</script>
+
+</body>
+</html>
